@@ -22,8 +22,6 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <!-- 本项目专用 JDK 17 路径，不改系统 JAVA_HOME；若路径不同请改此处 -->
-        <jdk17.home>C:/Program Files/Java/jdk-17.0.3.1</jdk17.home>
         <mybatis.spring>2.2.0</mybatis.spring>
         <lombok>1.18.42</lombok>
         <fastjson>1.2.76</fastjson>
@@ -140,8 +138,6 @@
                     <source>17</source>
                     <target>17</target>
                     <encoding>UTF-8</encoding>
-                    <fork>true</fork>
-                    <executable>${jdk17.home}/bin/javac</executable>
                     <annotationProcessorPaths>
                         <path>
                             <groupId>org.projectlombok</groupId>

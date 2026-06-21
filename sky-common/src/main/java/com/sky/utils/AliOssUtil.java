@@ -35,17 +35,11 @@ public class AliOssUtil {
             // 创建PutObject请求。
             ossClient.putObject(bucketName, objectName, new ByteArrayInputStream(bytes));
         } catch (OSSException oe) {
-            System.out.println("Caught an OSSException, which means your request made it to OSS, "
-                    + "but was rejected with an error response for some reason.");
-            System.out.println("Error Message:" + oe.getErrorMessage());
-            System.out.println("Error Code:" + oe.getErrorCode());
-            System.out.println("Request ID:" + oe.getRequestId());
-            System.out.println("Host ID:" + oe.getHostId());
+            log.error("文件上传OSS异常，错误码：{}，错误信息：{}", oe.getErrorCode(), oe.getErrorMessage());
+            throw new RuntimeException("OSS文件上传失败", oe);
         } catch (ClientException ce) {
-            System.out.println("Caught an ClientException, which means the client encountered "
-                    + "a serious internal problem while trying to communicate with OSS, "
-                    + "such as not being able to access the network.");
-            System.out.println("Error Message:" + ce.getMessage());
+            log.error("文件上传客户端异常：{}", ce.getMessage());
+            throw new RuntimeException("OSS客户端异常", ce);
         } finally {
             if (ossClient != null) {
                 ossClient.shutdown();
